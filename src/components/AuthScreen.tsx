@@ -41,6 +41,10 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     } catch (err: any) {
       if (err?.code === 'auth/popup-closed-by-user') {
         setError('Login com Google cancelado.');
+      } else if (err?.code === 'auth/unauthorized-domain') {
+        setError(
+          `Adicione o domínio "${window.location.hostname}" em Firebase Console → Authentication → Settings → Authorized domains para liberar o login neste link.`
+        );
       } else {
         setError('Não foi possível entrar com o Google. Verifique se pop-ups estão permitidos.');
       }
