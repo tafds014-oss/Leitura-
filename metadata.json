@@ -1,0 +1,6 @@
+{
+  "name": "LerJuntos",
+  "description": "Plataforma social de leitura conjunta sincronizada, recados animados, salas de leitura e perfis personalizáveis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

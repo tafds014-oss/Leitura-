@@ -1,0 +1,338 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public profile and customization settings for a user (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[a-zA-Z0-9_\\.]+$" },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "nickname": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "bioImageUrl": { "type": "string", "maxLength": 400000 },
+        "avatarUrl": { "type": "string", "maxLength": 400000 },
+        "avatarShape": { "type": "string", "enum": ["circle", "rounded"] },
+        "avatarZoom": { "type": "number" },
+        "avatarPosX": { "type": "number" },
+        "avatarPosY": { "type": "number" },
+        "bannerUrl": { "type": "string", "maxLength": 500000 },
+        "bannerZoom": { "type": "number" },
+        "bannerPosX": { "type": "number" },
+        "bannerPosY": { "type": "number" },
+        "frameConfig": { "type": "object" },
+        "nicknameStyle": { "type": "object" },
+        "tags": { "type": "array" },
+        "themeConfig": { "type": "object" },
+        "moodMessage": { "type": "object" },
+        "friendCount": { "type": "number" },
+        "lastUsernameChangeAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "usernameLower", "nickname", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and user-only preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "themeMode": { "type": "string", "enum": ["light", "dark"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "themeMode", "updatedAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique username reservation document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Chronological feed post with rich multi-color/font text segments and optional media.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 20000 },
+        "segments": { "type": "array" },
+        "mediaType": { "type": "string", "enum": ["none", "image", "video", "audio"] },
+        "mediaUrl": { "type": "string", "maxLength": 700000 },
+        "likeCount": { "type": "number" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "mediaType", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Like record on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Threaded comment or reply on a post.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "postId": { "type": "string", "maxLength": 128 },
+        "parentCommentId": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "postId", "authorId", "text", "createdAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "toUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fromUid", "toUid", "status", "createdAt", "updatedAt"]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "Bidirectional friendship entry under a user.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendUid", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification for likes, comments, and friend events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "toUid": { "type": "string", "maxLength": 128 },
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["like", "comment", "reply", "friend_request", "friend_accept", "wiki_like", "wiki_comment"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "previewText": { "type": "string", "maxLength": 240 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "toUid", "fromUid", "type", "read", "createdAt"]
+    },
+    "WikiPage": {
+      "title": "WikiPage",
+      "description": "Personal wiki page with drafts and friend-only visibility when published.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "coverUrl": { "type": "string", "maxLength": 500000 },
+        "content": { "type": "string", "maxLength": 40000 },
+        "mediaItems": { "type": "array" },
+        "published": { "type": "boolean" },
+        "likeCount": { "type": "number" },
+        "commentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "title", "published", "likeCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct 1-to-1 or group chat conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "name": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 400000 },
+        "participantIds": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "bgConfig": { "type": "object" },
+        "lastMessageText": { "type": "string", "maxLength": 300 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "participantIds", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "ConversationMessage",
+      "description": "Message in a private or group conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "convId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "maxLength": 10000 },
+        "mediaType": { "type": "string", "enum": ["none", "image", "audio"] },
+        "mediaUrl": { "type": "string", "maxLength": 600000 },
+        "style": { "type": "object" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "convId", "senderId", "mediaType", "createdAt"]
+    },
+    "ReadingRoom": {
+      "title": "ReadingRoom",
+      "description": "Synchronized reading room persisted until the leader closes it.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "hasPassword": { "type": "boolean" },
+        "accessCode": { "type": "string", "maxLength": 64 },
+        "leaderId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "paused", "closed"] },
+        "readerMode": { "type": "string", "enum": ["manga", "manhwa"] },
+        "currentChapterId": { "type": "string", "maxLength": 128 },
+        "currentPage": { "type": "number" },
+        "autoScroll": { "type": "boolean" },
+        "autoScrollSpeed": { "type": "string", "enum": ["slow", "medium", "fast"] },
+        "youtubeVideoId": { "type": "string", "maxLength": 32 },
+        "youtubePlaying": { "type": "boolean" },
+        "youtubeQueue": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "hasPassword", "leaderId", "status", "readerMode", "currentPage", "autoScroll", "autoScrollSpeed", "createdAt", "updatedAt"]
+    },
+    "RoomChapter": {
+      "title": "RoomChapter",
+      "description": "Saved chapter (up to 500 per room) with source link and extracted images.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "order": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sourceUrl": { "type": "string", "maxLength": 1000 },
+        "images": { "type": "array" },
+        "blocked": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "order", "title", "sourceUrl", "images", "blocked", "createdBy", "createdAt"]
+    },
+    "RoomParticipant": {
+      "title": "RoomParticipant",
+      "description": "Participant state and reading progress memory in a room.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "lastChapterId": { "type": "string", "maxLength": 128 },
+        "lastPage": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "lastPage", "joinedAt", "updatedAt"]
+    },
+    "RoomChatMessage": {
+      "title": "RoomChatMessage",
+      "description": "Persisted chat message inside a reading room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "senderId": { "type": "string", "maxLength": 128 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "style": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "roomId", "senderId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public user profiles and visual customization."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only PII (email) and app theme preference."
+    },
+    "/users/{userId}/friends/{friendUid}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Approved friends list."
+    },
+    "/users/{userId}/wikis/{wikiId}": {
+      "schema": { "$ref": "#/entities/WikiPage" },
+      "description": "Personal wiki pages and drafts."
+    },
+    "/users/{userId}/wikis/{wikiId}/likes/{likerUid}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Wiki page likes."
+    },
+    "/users/{userId}/wikis/{wikiId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Wiki page comments."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameClaim" },
+      "description": "Username reservation index."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Chronological social feed posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Post likes."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Threaded post comments and replies."
+    },
+    "/friendRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending and resolved friend requests."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private 1-to-1 and group conversations."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Persisted messages in a conversation."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ReadingRoom" },
+      "description": "Synchronized reading rooms."
+    },
+    "/rooms/{roomId}/chapters/{chapterId}": {
+      "schema": { "$ref": "#/entities/RoomChapter" },
+      "description": "Chapters saved in a reading room (up to 500)."
+    },
+    "/rooms/{roomId}/participants/{participantUid}": {
+      "schema": { "$ref": "#/entities/RoomParticipant" },
+      "description": "Participants and reading progress per room."
+    },
+    "/rooms/{roomId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/RoomChatMessage" },
+      "description": "Room chat messages."
+    }
+  }
+}

@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* =========================================================
+   CORE ANIMATION KEYFRAMES (Combined parametrically for
+   320+ Text/Nickname/Outdoor, 320+ Tag, 420+ Frame effects)
+   ========================================================= */
+
+@keyframes lj-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.03); }
+}
+@keyframes lj-blink {
+  0%, 49%, 100% { opacity: 1; }
+  50%, 95% { opacity: 0.25; }
+}
+@keyframes lj-flash {
+  0%, 20%, 40%, 100% { opacity: 1; filter: brightness(1); }
+  10%, 30% { opacity: 0.45; filter: brightness(1.6); }
+}
+@keyframes lj-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes lj-float-deep {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-1.5deg); }
+  75% { transform: translateY(3px) rotate(1.5deg); }
+}
+@keyframes lj-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  40% { transform: translateY(-6px) scaleY(1.04); }
+  60% { transform: translateY(0) scaleY(0.96); }
+}
+@keyframes lj-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(3.5deg); }
+  75% { transform: rotate(-3.5deg); }
+}
+@keyframes lj-wobble {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-3px) rotate(-2deg); }
+  40% { transform: translateX(3px) rotate(2deg); }
+  60% { transform: translateX(-2px) rotate(-1deg); }
+  80% { transform: translateX(2px) rotate(1deg); }
+}
+@keyframes lj-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2.5px); }
+  40% { transform: translateX(2.5px); }
+  60% { transform: translateX(-1.5px); }
+  80% { transform: translateX(1.5px); }
+}
+@keyframes lj-jello {
+  0%, 100% { transform: skewX(0deg) skewY(0deg); }
+  30% { transform: skewX(6deg) skewY(2deg); }
+  50% { transform: skewX(-5deg) skewY(-2deg); }
+  70% { transform: skewX(3deg) skewY(1deg); }
+}
+@keyframes lj-heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.08); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.06); }
+  70% { transform: scale(1); }
+}
+@keyframes lj-rubber {
+  0%, 100% { transform: scale3d(1, 1, 1); }
+  30% { transform: scale3d(1.1, 0.9, 1); }
+  45% { transform: scale3d(0.92, 1.08, 1); }
+  65% { transform: scale3d(1.04, 0.96, 1); }
+}
+@keyframes lj-zoom-breathe {
+  0%, 100% { transform: scale(0.98); }
+  50% { transform: scale(1.05); }
+}
+@keyframes lj-flip-x {
+  0%, 100% { transform: perspective(300px) rotateX(0deg); }
+  50% { transform: perspective(300px) rotateX(18deg); }
+}
+@keyframes lj-flip-y {
+  0%, 100% { transform: perspective(300px) rotateY(0deg); }
+  50% { transform: perspective(300px) rotateY(18deg); }
+}
+@keyframes lj-tilt-3d {
+  0%, 100% { transform: perspective(400px) rotateY(-8deg) rotateX(4deg); }
+  50% { transform: perspective(400px) rotateY(8deg) rotateX(-4deg); }
+}
+@keyframes lj-glitch {
+  0%, 88%, 100% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+  90% { transform: translate(-2px, 1px); filter: hue-rotate(40deg); }
+  92% { transform: translate(2px, -1px); filter: hue-rotate(-40deg); }
+  94% { transform: translate(-1px, -1px); filter: contrast(1.4); }
+  96% { transform: translate(1px, 1px); }
+}
+@keyframes lj-neon-glow {
+  0%, 100% { filter: drop-shadow(0 0 3px currentColor) brightness(1); }
+  50% { filter: drop-shadow(0 0 11px currentColor) brightness(1.25); }
+}
+@keyframes lj-rainbow-hue {
+  0% { filter: hue-rotate(0deg) saturate(1.2); }
+  100% { filter: hue-rotate(360deg) saturate(1.2); }
+}
+@keyframes lj-shimmer-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes lj-slide-lr {
+  0%, 100% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+}
+@keyframes lj-marquee-scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes lj-marquee-pingpong {
+  0%, 100% { transform: translateX(-12%); }
+  50% { transform: translateX(12%); }
+}
+@keyframes lj-wave-letters {
+  0%, 100% { transform: translateY(0) skewY(0deg); }
+  25% { transform: translateY(-2.5px) skewY(1.5deg); }
+  75% { transform: translateY(2.5px) skewY(-1.5deg); }
+}
+@keyframes lj-tracking-expand {
+  0%, 100% { letter-spacing: normal; }
+  50% { letter-spacing: 0.08em; }
+}
+@keyframes lj-blur-focus {
+  0%, 100% { filter: blur(0px); opacity: 1; }
+  50% { filter: blur(0.8px); opacity: 0.78; }
+}
+@keyframes lj-spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes lj-spin-reverse {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes lj-frame-pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50% { box-shadow: 0 0 18px 4px currentColor; }
+}
+@keyframes lj-frame-morph {
+  0%, 100% { border-radius: 50%; }
+  33% { border-radius: 38% 62% 55% 45% / 48% 38% 62% 52%; }
+  66% { border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%; }
+}
+@keyframes lj-tag-pop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.04); }
+}
+@keyframes lj-spark-flicker {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  25% { filter: brightness(1.3) saturate(1.3); }
+  50% { filter: brightness(0.9) saturate(1.1); }
+  75% { filter: brightness(1.25) saturate(1.4); }
+}
+
+.lj-outdoor-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: lj-marquee-scroll 16s linear infinite;
+}
+.lj-outdoor-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lj-anim-item, .lj-outdoor-marquee, .lj-frame-ring {
+    animation: none !important;
+  }
+}
